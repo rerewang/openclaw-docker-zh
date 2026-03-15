@@ -69,8 +69,9 @@ USER root
 
 # 复制初始化脚本并确保换行符为 LF
 COPY ./init.sh /usr/local/bin/init.sh
-RUN sed -i 's/\r$//' /usr/local/bin/init.sh && \
-    chmod +x /usr/local/bin/init.sh
+COPY ./sync_config.py /usr/local/bin/sync_config.py
+RUN sed -i 's/\r$//' /usr/local/bin/init.sh /usr/local/bin/sync_config.py && \
+    chmod +x /usr/local/bin/init.sh /usr/local/bin/sync_config.py
 
 # 设置环境变量
 ENV HOME=/home/node \

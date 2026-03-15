@@ -126,19 +126,7 @@ sync_config_with_env() {
     ensure_base_config
 
     echo "正在根据当前环境变量同步配置状态..."
-    CONFIG_FILE="$config_file" python3 - <<'PYCODE'
-import json
-import os
-import re
-import sys
-from copy import deepcopy
-from datetime import datetime
-
-WECOM_ACCOUNT_ID_RE = re.compile(r'^[a-z0-9_-]+$')
-FEISHU_ACCOUNT_FIELDS = {
-    'appId', 'appSecret', 'botName', 'dmPolicy', 'allowFrom', 'groupPolicy',
-    'groupAllowFrom', 'domain', 'replyMode', 'threadSession', 'groups',
-    'footer', 'streaming', 'requireMention'
+    python3 /usr/local/bin/sync_config.py
 }
 FEISHU_RESERVED_FIELDS = {
     'enabled', 'appId', 'appSecret', 'botName', 'dmPolicy', 'allowFrom', 'groupPolicy',
