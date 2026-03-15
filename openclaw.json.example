@@ -1,0 +1,85 @@
+{
+  "_comment_meta": "元数据信息，记录版本和最后修改时间",
+  "meta": {
+    "lastTouchedVersion": "2026.3.13",
+    "lastTouchedAt": "2026-03-15T10:00:00.000Z"
+  },
+  "_comment_logging": "日志配置：level 为日志级别，consoleLevel 为控制台输出级别",
+  "logging": {
+    "level": "info",
+    "consoleLevel": "info",
+    "redactSensitive": "tools"
+  },
+  "_comment_browser": "浏览器配置：用于网页抓取和自动化任务",
+  "browser": {
+    "enabled": true,
+    "headless": true,
+    "noSandbox": true,
+    "executablePath": "/usr/bin/chromium"
+  },
+  "_comment_ui": "界面配置：设置助手的显示名称等",
+  "ui": {
+    "assistant": {
+      "name": "OpenClaw 助手"
+    }
+  },
+  "_comment_agents": "智能体列表：配置默认使用的模型和工作空间",
+  "agents": {
+    "list": [
+      {
+        "id": "default",
+        "default": true,
+        "name": "默认助手",
+        "workspace": "./workspace",
+        "model": {
+          "primary": "openai/gpt-4o"
+        }
+      }
+    ]
+  },
+  "_comment_channels": "频道配置：配置飞书、钉钉、企业微信等 IM 平台的接入信息",
+  "channels": {
+    "list": [
+      {
+        "id": "feishu-example",
+        "type": "feishu",
+        "enabled": false,
+        "name": "飞书机器人",
+        "_comment": "请在飞书开放平台创建应用并获取以下信息",
+        "appId": "YOUR_FEISHU_APP_ID",
+        "appSecret": "YOUR_FEISHU_APP_SECRET",
+        "verificationToken": "YOUR_FEISHU_VERIFICATION_TOKEN",
+        "encryptKey": "YOUR_FEISHU_ENCRYPT_KEY"
+      },
+      {
+        "id": "dingtalk-example",
+        "type": "dingtalk",
+        "enabled": false,
+        "name": "钉钉机器人",
+        "_comment": "请在钉钉开放平台创建机器人应用并获取以下信息",
+        "appKey": "YOUR_DINGTALK_APP_KEY",
+        "appSecret": "YOUR_DINGTALK_APP_SECRET"
+      },
+      {
+        "id": "wechat-work-example",
+        "type": "wechat-work",
+        "enabled": false,
+        "name": "企业微信机器人",
+        "_comment": "请在企业微信管理后台创建自建应用并获取以下信息",
+        "corpId": "YOUR_CORP_ID",
+        "agentId": "YOUR_AGENT_ID",
+        "secret": "YOUR_SECRET"
+      }
+    ]
+  },
+  "_comment_plugins": "插件列表：启用或禁用特定功能插件",
+  "plugins": {
+    "list": [
+      {
+        "id": "openclaw-config-generator",
+        "enabled": true,
+        "description": "可视化配置生成器"
+      }
+    ]
+  }
+}
